@@ -24,6 +24,7 @@ use RB\Sphinx\Hmac\Hash\DummyHash;
  */
 class HmacHttpClient {
 	const HEADER_NAME = 'HMAC-Authentication';
+	const HEADER_NAME_SESSION = 'HMAC-Authentication-Session';
 
 	public $hmac;
 	
@@ -137,8 +138,8 @@ class HmacHttpClient {
 		// Mesma URI da requisição original
 		$sessionRequest = Request::get ( $requestObj->uri );
 		
-		// Método OPTIONS
-		$sessionRequest->method('OPTIONS');
+		// HEADER de início de sessão
+		$sessionRequest->addHeader(self::HEADER_NAME_SESSION, 'Start');
 		
 		// Acrescentar HEADER de autenticação HMAC
 		$sessionRequest->beforeSend(
